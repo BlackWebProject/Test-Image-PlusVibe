@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0a">
+  <title>PlusVibe Image Tester</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PlusVibe Tester">
+        <span class="brand-mark">P</span>
+        <span>PLUSVIBE<span class="brand-muted"> / TESTER</span></span>
+      </a>
+      <span class="api-indicator"><i></i> API CONNECTOR</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">IMAGE GENERATION LAB</div>
+        <h1>Проверка <span>PlusVibe API</span></h1>
+        <p>Тестируйте генерацию изображений через выбранную модель. Ваш ключ используется только для запросов и не сохраняется.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="section-kicker">01 / CONFIGURATION</div>
+              <h2>Параметры запроса</h2>
+            </div>
+            <span class="live-dot">READY</span>
+          </div>
+
+          <form id="generator-form">
+            <label for="api-key">API-ключ PlusVibe</label>
+            <div class="key-wrap">
+              <input id="api-key" type="password" placeholder="sk-pv-••••••••••••" autocomplete="off" required>
+              <button class="reveal-btn" type="button" id="toggle-key" aria-label="Показать ключ">ПОКАЗАТЬ</button>
+            </div>
+            <p class="hint">Ключ не записывается в историю, файлы или логи приложения.</p>
+
+            <label for="model">Модель</label>
+            <div class="select-wrap">
+              <select id="model" disabled>
+                <option value="gpt-image-2-5">gpt-image-2-5</option>
+              </select>
+              <span class="select-lock">FIXED</span>
+            </div>
+
+            <div class="label-row">
+              <label for="prompt">Промпт</label>
+              <span class="counter" id="prompt-count">0 / 12000</span>
+            </div>
+            <textarea id="prompt" maxlength="12000" rows="7" placeholder="Опишите изображение, которое хотите создать..." required></textarea>
+
+            <button class="generate-btn" id="generate-btn" type="submit">
+              <span>Сгенерировать изображение</span><span class="arrow">↗</span>
+            </button>
+          </form>
+          <div class="privacy-note"><span class="shield">◇</span> Запрос отправляется через локальный backend на официальный PlusVibe API.</div>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="section-kicker">02 / OUTPUT</div>
+              <h2>Результат генерации</h2>
+            </div>
+            <span class="status-pill" id="status-pill"><i></i><span id="status-text">Ожидание</span></span>
+          </div>
+
+          <div class="result-stage" id="result-stage">
+            <div class="empty-state" id="empty-state">
+              <div class="image-icon"><span></span><span></span><span></span></div>
+              <strong>Здесь появится изображение</strong>
+              <p>Введите API-ключ и промпт, затем запустите генерацию.</p>
+            </div>
+            <div class="loading-state hidden" id="loading-state">
+              <div class="loader"></div>
+              <strong id="loading-title">Обработка запроса</strong>
+              <p id="loading-description">Ожидаем ответ PlusVibe API…</p>
+            </div>
+            <img id="result-image" class="result-image hidden" alt="Сгенерированное изображение">
+            <div class="error-state hidden" id="error-state">
+              <div class="error-mark">!</div>
+              <strong>Не удалось выполнить генерацию</strong>
+              <p id="error-message"></p>
+            </div>
+          </div>
+
+          <div class="result-meta">
+            <div><span>МОДЕЛЬ</span><strong>gpt-image-2-5</strong></div>
+            <div><span>СТОИМОСТЬ</span><strong id="cost-value">—</strong></div>
+            <div><span>JOB ID</span><strong class="job-id" id="job-value">—</strong></div>
+          </div>
+          <a class="download-btn disabled" id="download-btn" href="#" target="_blank" rel="noopener">Скачать изображение <span>↓</span></a>
+        </section>
+      </div>
+
+      <section class="history-section">
+        <div class="history-heading">
+          <div>
+            <div class="section-kicker">03 / SESSION</div>
+            <h2>Последние генерации <span id="history-count">0</span></h2>
+          </div>
+          <button class="clear-btn" id="clear-history" type="button">Очистить историю</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="history-empty">В этой сессии пока нет генераций.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>PLUSVIBE IMAGE TESTER</span><span>Unofficial community testing interface</span></footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
