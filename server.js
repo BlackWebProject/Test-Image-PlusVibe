@@ -68,6 +68,11 @@ app.post("/api/generate", async (req, res, next) => {
   try {
     const apiKey = getApiKey(req);
     const prompt = String(req.body?.prompt || "").trim();
+    const model = String(req.body?.model || "");
+    const allowedModels = ["gpt-image-2-5", "gpt-image-2:network", "z-image"];
+    if (!allowedModels.includes(model)) {
+      return res.status(400).json({ error: "Выберите одну из доступных моделей." });
+    }
     if (!prompt) return res.status(400).json({ error: "Введите описание изображения." });
     if (prompt.length > 12000) return res.status(400).json({ error: "Промпт слишком длинный (максимум 12 000 символов)." });
 
@@ -80,7 +85,7 @@ app.post("/api/generate", async (req, res, next) => {
         "x-pv-cost": "1"
       },
       body: JSON.stringify({
-        model: "gpt-image-2-5",
+        model,
         prompt,
         opts: { mode: "text-to-image" }
       })

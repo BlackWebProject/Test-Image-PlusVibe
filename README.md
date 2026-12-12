@@ -31,7 +31,7 @@
 
 - `POST https://plusvibeapi.ru/api/media/generate` — создание задачи.
 - `GET https://plusvibeapi.ru/api/media/jobs/{jobId}` — проверка статуса каждые 3 секунды.
-- Модель зафиксирована: `gpt-image-2-5`.
+- Доступны три модели: `gpt-image-2-5`, `gpt-image-2:network` и `z-image`. Сервер проверяет выбранную модель по allowlist перед отправкой запроса.
 - Ключ передаётся в заголовке `x-plusvibe-key` только на backend, а backend использует `Authorization: Bearer ...` для PlusVibe.
 - Ключ не сохраняется в файлы, `.env`, localStorage или историю и не выводится в логи приложения.
 - История последних 9 успешных результатов хранится только в памяти текущей вкладки.
