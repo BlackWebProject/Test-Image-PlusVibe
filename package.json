@@ -1,0 +1,16 @@
+{
+  "name": "plusvibe-image-tester",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Локальный веб-тестер PlusVibe API для gpt-image-2-5",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18.17" },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
