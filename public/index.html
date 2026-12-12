@@ -44,10 +44,11 @@
 
             <label for="model">Модель</label>
             <div class="select-wrap">
-              <select id="model" disabled>
+              <select id="model">
                 <option value="gpt-image-2-5">gpt-image-2-5</option>
+                <option value="gpt-image-2:network">gpt-image-2:network</option>
+                <option value="z-image">z-image</option>
               </select>
-              <span class="select-lock">FIXED</span>
             </div>
 
             <div class="label-row">
@@ -92,7 +93,7 @@
           </div>
 
           <div class="result-meta">
-            <div><span>МОДЕЛЬ</span><strong>gpt-image-2-5</strong></div>
+            <div><span>МОДЕЛЬ</span><strong id="result-model">gpt-image-2-5</strong></div>
             <div><span>СТОИМОСТЬ</span><strong id="cost-value">—</strong></div>
             <div><span>JOB ID</span><strong class="job-id" id="job-value">—</strong></div>
           </div>

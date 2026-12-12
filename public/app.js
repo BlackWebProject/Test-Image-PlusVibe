@@ -1,6 +1,8 @@
 const form = document.getElementById("generator-form");
 const keyInput = document.getElementById("api-key");
 const promptInput = document.getElementById("prompt");
+const modelSelect = document.getElementById("model");
+const resultModel = document.getElementById("result-model");
 const generateBtn = document.getElementById("generate-btn");
 const statusPill = document.getElementById("status-pill");
 const statusText = document.getElementById("status-text");
@@ -99,6 +101,7 @@ function renderHistory() {
     card.append(img, prompt, meta);
     card.addEventListener("click", () => {
       resultImage.src = item.url;
+      resultModel.textContent = item.model || "gpt-image-2-5";
       showState("image");
       setStatus("success", "Готово");
       costValue.textContent = formatRub(item.costRub);
@@ -138,9 +141,10 @@ form.addEventListener("submit", async (event) => {
   try {
     const created = await requestJson("/api/generate", key, {
       method: "POST",
-      body: JSON.stringify({ prompt })
+      body: JSON.stringify({ prompt, model: modelSelect.value })
     });
     currentJob = created.jobId;
+    resultModel.textContent = modelSelect.value;
     jobValue.textContent = created.jobId;
     if (created.costRub !== null) costValue.textContent = formatRub(created.costRub);
     setStatus("processing", "Обработка");
@@ -170,7 +174,7 @@ form.addEventListener("submit", async (event) => {
       setStatus("success", "Готово");
       setDownload(imageUrl);
       addHistory({
-        url: imageUrl, prompt, jobId: created.jobId,
+        url: imageUrl, prompt, model: modelSelect.value, jobId: created.jobId,
         costRub: finalData.costRub ?? created.costRub,
         time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
       });
